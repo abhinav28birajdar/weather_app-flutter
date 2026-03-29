@@ -1,13 +1,12 @@
-# 🌦️ Weather App
+![Weather App Screenshot](assets/logo.png)  **Weather App**
 
-A modern and responsive **Flutter-based Weather Application** that provides real-time weather updates and forecasts for any location worldwide.
+A modern and responsive **Flutter Weather Application** that provides real-time weather updates and forecasts for any location worldwide.
 
 ---
 
 ## 📱 App Preview
 
-<!-- Add your app screenshot below -->
-![Weather App Screenshot](assets/logo.png)
+![Weather App UI](https://github.com/user-attachments/assets/ccc3a033-0327-4e52-aa74-0c442c5f7503)
 
 ---
 
@@ -16,34 +15,31 @@ A modern and responsive **Flutter-based Weather Application** that provides real
 - 🌡️ **Current Weather**
   - Real-time temperature, humidity, wind speed, and conditions
 
-- 📅 **Weather Forecast**
-  - Detailed multi-day weather predictions
+- 📊 **Weather Forecast**
+  - Multi-day detailed forecast with accurate data
 
 - 🔍 **Search Location**
-  - Search weather by city or location worldwide
+  - Search weather for any city across the globe
 
 - 📍 **GPS Integration**
   - Auto-detect and display weather for current location
 
 - 🎨 **User-Friendly UI**
-  - Clean, modern, and intuitive interface
-
-- ⚡ **Fast & Responsive**
-  - Smooth performance across devices
+  - Clean, minimal, and intuitive design
 
 ---
 
 ## 🚀 Getting Started
 
-### 🔧 Prerequisites
+### Prerequisites
 
-- Flutter SDK (latest version)
+- Flutter SDK
 - Android Studio / VS Code
 - Emulator or Physical Device
 
 ---
 
-### 📥 Installation
+## ⚙️ Installation
 
 ```bash
 # Clone the repository
