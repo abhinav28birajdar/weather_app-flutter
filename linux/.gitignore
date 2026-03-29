@@ -1,1 +1,23 @@
-flutter/ephemeral
+flutter/ephemeral/
+flutter/generated_plugins.cmake
+
+# Linux-specific build artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+build/
+dist/
+*.a
+*.o
+*.so
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace

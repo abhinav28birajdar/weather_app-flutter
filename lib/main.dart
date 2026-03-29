@@ -1,70 +1,119 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:go_router/go_router.dart';
-import 'screens/weather/weather_screen.dart';
-// import 'screens/location_management_screen.dart';
-// import 'screens/settings_screen.dart';
-// import 'screens/weather_charts_screen.dart';
-// import 'screens/weather_map_screen.dart';
-// import 'screens/about_screen.dart';
-import 'theme/app_theme.dart';
-import 'services/notification_service.dart';
+import 'di/injection_container.dart' as di;
+import 'core/theme/app_theme.dart';
+import 'presentation/blocs/weather/weather_bloc.dart';
+import 'presentation/blocs/forecast/forecast_bloc.dart';
+import 'presentation/blocs/location/location_bloc.dart';
+import 'presentation/blocs/search/search_bloc.dart';
+import 'presentation/blocs/settings/settings_bloc.dart';
+import 'presentation/blocs/settings/settings_event.dart';
+import 'presentation/blocs/settings/settings_state.dart';
+import 'presentation/screens/home/home_screen.dart';
+import 'presentation/screens/forecast/forecast_screen.dart';
+import 'presentation/screens/search/search_screen.dart';
+import 'presentation/screens/settings/settings_screen.dart';
+import 'presentation/screens/splash/splash_screen.dart';
 
 void main() async {
-  // Ensure Flutter widgets are initialized before running the app
   WidgetsFlutterBinding.ensureInitialized();
 
   // Load environment variables
-  await dotenv.load(fileName: ".env");
+  await dotenv.load(fileName: '.env');
 
-  // Initialize notification service
-  await NotificationService.initialize();
+  // Initialize dependency injection
+  await di.initDependencies();
 
-  runApp(
-    // ProviderScope is required for Riverpod to work
-    const ProviderScope(
-      child: MyApp(),
+  // Set preferred orientations
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
+  // Transparent status bar
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
     ),
   );
+
+  runApp(const WeatherApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class WeatherApp extends StatelessWidget {
+  const WeatherApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Configure go_router for navigation
-    final GoRouter router = GoRouter(
-      initialLocation: '/', // Starting path
-      routes: <RouteBase>[
-        // Main Weather Screen Route
-        GoRoute(
-          path: '/',
-          builder: (BuildContext context, GoRouterState state) {
-            return const WeatherScreen();
-          },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => di.sl<WeatherBloc>()),
+        BlocProvider(create: (_) => di.sl<ForecastBloc>()),
+        BlocProvider(create: (_) => di.sl<LocationBloc>()),
+        BlocProvider(create: (_) => di.sl<SearchBloc>()),
+        BlocProvider(
+          create: (_) => di.sl<SettingsBloc>()..add(const LoadSettings()),
         ),
-        // Additional routes will be added as new screens are implemented
       ],
-      // Optional: Error handling for unknown routes
-      errorBuilder: (context, state) => Scaffold(
-        appBar: AppBar(title: const Text('Error')),
-        body: Center(
-          child: Text(
-            'Page not found: ${state.uri}',
-            style: const TextStyle(color: Colors.white, fontSize: 20),
-            textAlign: TextAlign.center,
-          ),
-        ),
+      child: BlocBuilder<SettingsBloc, SettingsState>(
+        buildWhen: (previous, current) =>
+            previous.themeMode != current.themeMode,
+        builder: (context, settingsState) {
+          return MaterialApp(
+            title: 'Climate',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: _resolveThemeMode(settingsState.themeMode),
+            initialRoute: '/splash',
+            onGenerateRoute: _onGenerateRoute,
+          );
+        },
       ),
     );
+  }
 
-    return MaterialApp.router(
-      routerConfig: router, // Connects go_router to MaterialApp
-      title: 'NimbusWeather',
-      theme: AppTheme.darkTheme, // Apply your custom dark theme
-      debugShowCheckedModeBanner: false, // Hide the debug banner
-    );
+  ThemeMode _resolveThemeMode(ThemeModeSetting setting) {
+    switch (setting) {
+      case ThemeModeSetting.light:
+        return ThemeMode.light;
+      case ThemeModeSetting.dark:
+        return ThemeMode.dark;
+      case ThemeModeSetting.system:
+        return ThemeMode.system;
+    }
+  }
+
+  Route<dynamic>? _onGenerateRoute(RouteSettings routeSettings) {
+    switch (routeSettings.name) {
+      case '/splash':
+        return MaterialPageRoute(
+          builder: (_) => const SplashScreen(),
+        );
+      case '/':
+      case '/home':
+        return MaterialPageRoute(
+          builder: (_) => const HomeScreen(),
+        );
+      case '/forecast':
+        return MaterialPageRoute(
+          builder: (_) => const ForecastScreen(),
+        );
+      case '/search':
+        return MaterialPageRoute(
+          builder: (_) => const SearchScreen(),
+        );
+      case '/settings':
+        return MaterialPageRoute(
+          builder: (_) => const SettingsScreen(),
+        );
+      default:
+        return MaterialPageRoute(
+          builder: (_) => const HomeScreen(),
+        );
+    }
   }
 }

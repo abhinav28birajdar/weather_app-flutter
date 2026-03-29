@@ -30,6 +30,10 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/dist/
+/.dart_tool/
+ephemeral/
+.flutter-plugins-dependencies
 
 # Symbolication related
 app.*.symbols
@@ -41,3 +45,88 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/app/outputs/
+/android/.gradle/
+/android/local.properties
+/android/**/GeneratedPluginRegistrant.java
+
+# iOS/macOS
+/ios/Flutter/Flutter.framework
+/ios/Flutter/Flutter.podspec
+/ios/Flutter/Flutter.xcframework
+/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+/ios/Podfile.lock
+**/ios/**/*.xcarchive
+**/ios/**/*.xcodeproj/**/xcuserdata/
+
+# macOS
+/macos/Flutter/GeneratedPluginRegistrant.swift
+/macos/Flutter/Flutter.framework
+/macos/Flutter/Flutter.podspec
+
+# Windows & Linux
+/windows/flutter/generated_plugins.cmake
+/windows/flutter/generated_plugins.cmake.bak
+/linux/flutter/generated_plugins.cmake
+
+# Environment and Configuration
+.env
+.env.local
+.env.*.local
+.env.backup
+.env.production
+.env.development
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+*.config.dart
+Generated.xcconfig
+generated_plugin_registrant.dart
+
+# IDE-specific files
+.vscode/launch.json
+.vscode/tasks.json
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Android
+!**/android/**/gradle-wrapper.jar
+.gradle/
+gradle-wrapper.jar
+debug.keystore
+key.jks
+*.jks
+*.ks
+local.properties
+
+# Coverage
+coverage/
+.coverage
+.coverage.* 
+.nyc_output/
+htmlcov/
+
+# Dependency directories
+packages/*/node_modules/
+
+# RStudio related files
+.Rproj.user/
+.Rhistory
+
+# Exceptions to above rules
+!/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
